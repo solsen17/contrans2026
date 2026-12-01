@@ -126,8 +126,8 @@ class contrans:
         vote_compare = vote_compare.query("icpsr_x != icpsr_y")
         vote_compare['agree'] = vote_compare['cast_code_x'] == vote_compare['cast_code_y']
         vote_compare = vote_compare.groupby(['icpsr_x', 'icpsr_y']).agg({'agree': 'mean'}).reset_index()
-        vote_compare = vote_compare.rename({'icpsr_x': 'icpsr_member', 
-                                            'icpsr_y': 'icpsr_comparison_member'}, axis =1)
+        vote_compare = vote_compare.rename({'icpsr_x': 'icpsr_member',
+                                            'icpsr_y': 'icpsr_comparison_member'}, axis=1)
         vote_compare.to_parquet('data/raw/vote_compare.parquet', index=False)
 
 ## Sponsored legislation

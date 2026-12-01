@@ -1,12 +1,4 @@
 services:
-  app:
-    image: olstephen17/contrans_image
-    ports:
-      - "8050:8050"
-    volumes:
-      - .:/contrans2026
-    networks:
-      - dbnetwork
 
   postgres:
     image: postgres:18.6
